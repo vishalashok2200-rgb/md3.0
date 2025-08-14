@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Book Doctor - MediConnect</title>
+        <link rel="stylesheet" href="styles.css" />
+        <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet" />
+        <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    </head>
+        <body class="bg-slate-50 min-h-screen flex flex-col" style='font-family: Manrope, "Noto Sans", sans-serif;'>
+        <!-- Header -->
+        <header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-b-[#e7eef3] px-10 py-3 bg-white/80 backdrop-blur supports-[backdrop-filter]:bg-white/60 sticky top-0 z-40">
+            <a href="index.html" class="flex items-center gap-3 text-[#0e151b] group" aria-label="Go to MediConnect Home">
+                <span class="size-6 flex items-center justify-center text-[#1991e6] group-hover:scale-110 transition"><i class="fas fa-heartbeat"></i></span>
+                <span class="text-lg font-bold tracking-[-0.015em] group-hover:text-[#1991e6] transition">MediConnect</span>
+            </a>
+            <nav class="flex flex-1 justify-end gap-8">
+                <div class="flex items-center gap-9">
+                    <a class="text-sm font-medium text-[#0e151b]" href="index.html">Home</a>
+                    <a class="text-sm font-medium text-[#0e151b]" href="symptom-input.html">Symptom Check</a>
+                    <a class="text-sm font-medium text-[#0e151b]" href="doctor-booking.html">Book Doctor</a>
+                    <a class="text-sm font-medium text-[#0e151b]" href="e-pharma.html">E-Pharmacy</a>
+                </div>
+
+            </nav>
+        </header>
+
+        <main class="flex-1 w-full flex justify-center px-4 py-10">
+            <div class="w-full max-w-6xl">
+                <div class="relative bg-white/90 backdrop-blur rounded-2xl shadow-md p-8 md:p-10 border border-[#e7eef3] overflow-hidden">
+                    <div class="absolute -top-24 -right-24 w-72 h-72 bg-gradient-to-br from-[#1991e6]/15 to-[#00bfa6]/10 rounded-full blur-3xl"></div>
+                    <div class="absolute -bottom-32 -left-24 w-80 h-80 bg-gradient-to-tr from-[#1991e6]/10 to-[#00bfa6]/10 rounded-full blur-3xl"></div>
+                    <a href="analysis-result.html" class="inline-flex items-center gap-2 text-[#1991e6] text-sm font-medium mb-6 hover:underline back-btn !bg-transparent !text-[#1991e6] !p-0 !m-0 relative z-10">
+                        <i class="fas fa-arrow-left"></i>
+                        Back to Results
+                    </a>
+                    <h1 class="relative z-10 text-3xl md:text-4xl font-black tracking-[-0.03em] text-center text-[#0e151b] mb-10 flex items-center justify-center gap-3">
+                        <i class="fas fa-user-md text-[#1991e6]"></i>
+                        Book Your Doctor
+                    </h1>
+                    <!-- Department Selection -->
+                    <div id="departmentsView" class="space-y-6 relative z-10">
+                        <h3 class="text-xl font-semibold text-[#0e151b]">Select Department</h3>
+                        <div class="departments gap-6">
+                            <div class="department-card hover:shadow-md transition" data-department="general">
+                                <i class="fas fa-stethoscope"></i>
+                                <h3>General Medicine</h3>
+                                <p>Primary care and general health concerns</p>
+                            </div>
+                            <div class="department-card hover:shadow-md transition" data-department="pediatrics">
+                                <i class="fas fa-baby"></i>
+                                <h3>Pediatrics</h3>
+                                <p>Child and adolescent healthcare</p>
+                            </div>
+                            <div class="department-card hover:shadow-md transition" data-department="dermatology">
+                                <i class="fas fa-allergies"></i>
+                                <h3>Dermatology</h3>
+                                <p>Skin, hair, and nail conditions</p>
+                            </div>
+                            <div class="department-card hover:shadow-md transition" data-department="cardiology">
+                                <i class="fas fa-heartbeat"></i>
+                                <h3>Cardiology</h3>
+                                <p>Heart and cardiovascular health</p>
+                            </div>
+                            <div class="department-card hover:shadow-md transition" data-department="orthopedics">
+                                <i class="fas fa-bone"></i>
+                                <h3>Orthopedics</h3>
+                                <p>Bone and joint health</p>
+                            </div>
+                            <div class="department-card hover:shadow-md transition" data-department="neurology">
+                                <i class="fas fa-brain"></i>
+                                <h3>Neurology</h3>
+                                <p>Brain and nervous system disorders</p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Doctors List (Initially Hidden) -->
+                    <div id="doctorsView" style="display:none;" class="space-y-6 relative z-10">
+                        <div class="flex items-center mb-4">
+                            <button id="backToDepartments" class="back-btn mr-4 !bg-[#e7eef3] !text-[#0e151b] hover:!bg-[#d4e1ea]">
+                                <i class="fas fa-arrow-left"></i> Back to Departments
+                            </button>
+                            <h3 id="departmentTitle" class="text-xl font-semibold text-[#0e151b] m-0"></h3>
+                        </div>
+                        <div class="doctors-list" id="doctorsList"></div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Booking Modal -->
+        <div id="bookingModal" class="modal">
+            <div class="modal-content relative">
+                <span class="close absolute top-4 right-6 text-2xl" id="closeModal">&times;</span>
+                <h2 id="modalTitle" class="text-2xl font-bold text-[#0e151b] mb-4 flex items-center gap-2">
+                    <i class="fas fa-calendar-alt text-[#1991e6]"></i>
+                    Book Appointment
+                </h2>
+                <div id="doctorInfo" class="bg-slate-50 border border-[#e0e6ea] p-4 rounded-xl mb-6 text-sm"></div>
+                <div class="booking-calendar space-y-6">
+                    <div>
+                        <h3 class="text-lg font-semibold text-[#0e151b] mb-3">Select Date</h3>
+                        <div class="date-selector" id="dateSelector"></div>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-semibold text-[#0e151b] mb-3">Select Time</h3>
+                        <div class="time-slots" id="timeSlots"></div>
+                    </div>
+                    <button class="confirm-btn" id="confirmBooking">
+                        <i class="fas fa-check"></i> Confirm Booking
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="flex justify-center mt-10">
+            <div class="flex max-w-[960px] flex-1 flex-col">
+                <div class="flex flex-col gap-6 px-5 py-10 text-center">
+                    <div class="flex flex-wrap items-center justify-center gap-6">
+                        <a class="text-[#4e7997] text-sm" href="#">Terms</a>
+                        <a class="text-[#4e7997] text-sm" href="#">Privacy</a>
+                        <a class="text-[#4e7997] text-sm" href="#">Contact</a>
+                    </div>
+                        <p class="text-[#4e7997] text-sm">© 2025 MediConnect. All rights reserved.</p>
+                </div>
+            </div>
+        </footer>
+
+        <script src="config.js"></script>
+        <script src="api-service.js"></script>
+        <script src="script.js"></script>
+    </body>
+</html>

@@ -1,0 +1,196 @@
+<html>
+  <head>
+    <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="" />
+    <link
+      rel="stylesheet"
+      as="style"
+      onload="this.rel='stylesheet'"
+      href="https://fonts.googleapis.com/css2?display=swap&amp;family=Manrope%3Awght%40400%3B500%3B700%3B800&amp;family=Noto+Sans%3Awght%40400%3B500%3B700%3B900"
+    />
+
+    <title>MediConnect AI</title>
+    <link rel="icon" type="image/x-icon" href="data:image/x-icon;base64," />
+
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet" />
+  </head>
+  <body>
+    <div class="relative flex size-full min-h-screen flex-col bg-slate-50 group/design-root overflow-x-hidden" style='font-family: Manrope, "Noto Sans", sans-serif;'>
+      <div class="layout-container flex h-full grow flex-col">
+        <header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-b-[#e7eef3] px-10 py-3">
+          <a href="index.html" class="flex items-center gap-3 text-[#0e151b] group" aria-label="Go to MediConnect Home">
+            <span class="size-6 flex items-center justify-center text-[#1991e6] group-hover:scale-110 transition">
+              <i class="fas fa-heartbeat"></i>
+            </span>
+            <span class="text-lg font-bold tracking-[-0.015em] group-hover:text-[#1991e6] transition">MediConnect</span>
+          </a>
+          <div class="flex flex-1 justify-end gap-8">
+            <div class="flex items-center gap-9">
+              <a class="text-[#0e151b] text-sm font-medium leading-normal" href="index.html">Home</a>
+              <a class="text-[#0e151b] text-sm font-medium leading-normal" href="symptom-input.html">Symptom Check</a>
+              <a class="text-[#0e151b] text-sm font-medium leading-normal" href="doctor-booking.html">Book Doctor</a>
+              <a class="text-[#0e151b] text-sm font-medium leading-normal" href="e-pharma.html">E-Pharmacy</a>
+            </div>
+
+          </div>
+        </header>
+        <div class="px-40 flex flex-1 justify-center py-5">
+          <div class="layout-content-container flex flex-col max-w-[960px] flex-1">
+            <div class="@container">
+              <div class="@[480px]:p-4">
+                <div
+                  class="flex min-h-[480px] flex-col gap-6 bg-cover bg-center bg-no-repeat @[480px]:gap-8 @[480px]:rounded-lg items-center justify-center p-4"
+                  style='background-image: linear-gradient(rgba(0, 0, 0, 0.1) 0%, rgba(0, 0, 0, 0.4) 100%), url("https://lh3.googleusercontent.com/aida-public/AB6AXuAp4uRZkysIrnqNk3p7l-FYO-k-tJJ8u5rQhQ8KCmFOEUZYfsXNdF2z4Xok1cJ3UJM84jU4h4M8hThJn_RONVeEeDxYqQOuZz8RK58eYu-N-HiOALcgqQ7dcBla1ok8-2TfGHy1CNpp2Xu98hYxXRIrHTMhFXpJ7kW5qX8xVgUu5jD4-UyPV5Bc4si607vtu8GY84beIl_d6NJmEYqv4sCFPc-kAyOsJxjoY6b7ufOg8tLcFp3vGZn4LR-a38DXgSbv2k89o3XxWaE");'
+                >
+                  <div class="flex flex-col gap-2 text-center">
+                    <h1
+                      class="text-white text-4xl font-black leading-tight tracking-[-0.033em] @[480px]:text-5xl @[480px]:font-black @[480px]:leading-tight @[480px]:tracking-[-0.033em]"
+                    >
+                      Connect with Healthcare Providers from Anywhere
+                    </h1>
+                    <h2 class="text-white text-sm font-normal leading-normal @[480px]:text-base @[480px]:font-normal @[480px]:leading-normal">
+                      MediConnect offers convenient and secure access to a wide range of healthcare services, connecting you with qualified doctors for virtual consultations.
+                    </h2>
+                  </div>
+                  <!-- Search bar removed per request -->
+                  <!-- SOS Floating Button -->
+                  <button id="sosBtn" class="fixed bottom-6 right-6 z-50 group flex items-center gap-3 bg-red-600 hover:bg-red-700 text-white font-bold px-5 py-3 rounded-full shadow-lg shadow-red-500/30 focus:outline-none focus:ring-4 focus:ring-red-400/60 transition">
+                    <i class="fas fa-truck-medical text-lg animate-pulse"></i>
+                    <span class="hidden sm:inline">SOS / Ambulance</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div class="flex flex-col gap-10 px-4 py-10 @container">
+              <div class="flex flex-col gap-4">
+                <h1
+                  class="text-[#0e151b] tracking-light text-[32px] font-bold leading-tight @[480px]:text-4xl @[480px]:font-black @[480px]:leading-tight @[480px]:tracking-[-0.033em] max-w-[720px]"
+                >
+                  Why Choose MediConnect?
+                </h1>
+                <p class="text-[#0e151b] text-base font-normal leading-normal max-w-[720px]">
+                  Experience the future of healthcare with our platform, designed for your convenience and well-being.
+                </p>
+              </div>
+              <div class="grid grid-cols-[repeat(auto-fit,minmax(158px,1fr))] gap-3 p-0">
+                <div class="flex flex-1 gap-3 rounded-lg border border-[#d0dde7] bg-slate-50 p-4 flex-col">
+                  <div class="text-[#0e151b]" data-icon="Clock" data-size="24px" data-weight="regular">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24px" height="24px" fill="currentColor" viewBox="0 0 256 256">
+                      <path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm64-88a8,8,0,0,1-8,8H128a8,8,0,0,1-8-8V72a8,8,0,0,1,16,0v48h48A8,8,0,0,1,192,128Z"></path>
+                    </svg>
+                  </div>
+                  <div class="flex flex-col gap-1">
+                    <h2 class="text-[#0e151b] text-base font-bold leading-tight">24/7 Availability</h2>
+                    <p class="text-[#4e7997] text-sm font-normal leading-normal">Access healthcare providers anytime, anywhere, fitting consultations into your busy schedule.</p>
+                  </div>
+                </div>
+                </div>
+                <div class="flex flex-1 gap-3 rounded-lg border border-[#d0dde7] bg-slate-50 p-4 flex-col">
+                  <div class="text-[#0e151b]" data-icon="ShieldCheck" data-size="24px" data-weight="regular">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24px" height="24px" fill="currentColor" viewBox="0 0 256 256">
+                      <path
+                        d="M208,40H48A16,16,0,0,0,32,56v58.78c0,89.61,75.82,119.34,91,124.39a15.53,15.53,0,0,0,10,0c15.2-5.05,91-34.78,91-124.39V56A16,16,0,0,0,208,40Zm0,74.79c0,78.42-66.35,104.62-80,109.18-13.53-4.51-80-30.69-80-109.18V56H208ZM82.34,141.66a8,8,0,0,1,11.32-11.32L112,148.68l50.34-50.34a8,8,0,0,1,11.32,11.32l-56,56a8,8,0,0,1-11.32,0Z"
+                      ></path>
+                    </svg>
+                  </div>
+                  <div class="flex flex-col gap-1">
+                    <h2 class="text-[#0e151b] text-base font-bold leading-tight">Secure and Confidential</h2>
+                    <p class="text-[#4e7997] text-sm font-normal leading-normal">
+                      Your privacy is our priority. We use advanced security measures to protect your personal and medical information.
+                    </p>
+                  </div>
+                </div>
+                <div class="flex flex-1 gap-3 rounded-lg border border-[#d0dde7] bg-slate-50 p-4 flex-col">
+                  <div class="text-[#0e151b]" data-icon="UsersThree" data-size="24px" data-weight="regular">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24px" height="24px" fill="currentColor" viewBox="0 0 256 256">
+                      <path
+                        d="M244.8,150.4a8,8,0,0,1-11.2-1.6A51.6,51.6,0,0,0,192,128a8,8,0,0,1-7.37-4.89,8,8,0,0,1,0-6.22A8,8,0,0,1,192,112a24,24,0,1,0-23.24-30,8,8,0,1,1-15.5-4A40,40,0,1,1,219,117.51a67.94,67.94,0,0,1,27.43,21.68A8,8,0,0,1,244.8,150.4ZM190.92,212a8,8,0,1,1-13.84,8,57,57,0,0,0-98.16,0,8,8,0,1,1-13.84-8,72.06,72.06,0,0,1,33.74-29.92,48,48,0,1,1,58.36,0A72.06,72.06,0,0,1,190.92,212ZM128,176a32,32,0,1,0-32-32A32,32,0,0,0,128,176ZM72,120a8,8,0,0,0-8-8A24,24,0,1,1,87.24,82a8,8,0,1,0,15.5-4A40,40,0,1,0,37,117.51,67.94,67.94,0,0,0,9.6,139.19a8,8,0,1,0,12.8,9.61A51.6,51.6,0,0,1,64,128,8,8,0,0,0,72,120Z"
+                      ></path>
+                    </svg>
+                  </div>
+                  <div class="flex flex-col gap-1">
+                    <h2 class="text-[#0e151b] text-base font-bold leading-tight">Wide Range of Specialties</h2>
+                    <p class="text-[#4e7997] text-sm font-normal leading-normal">Connect with doctors across various specialties, ensuring you receive the care you need.</p>
+                  </div>
+                </div>
+              </div>
+              <!-- Moved sections below the feature grid -->
+              <section id="about" class="mt-12 bg-white/90 backdrop-blur rounded-2xl border border-[#e7eef3] p-8">
+                <h2 class="text-2xl font-bold text-[#0e151b] mb-4 flex items-center gap-2"><i class="fas fa-info-circle text-[#1991e6]"></i> About Us</h2>
+                <p class="text-[#4e7997] leading-relaxed text-sm md:text-base max-w-3xl">MediConnect is a user-centric platform that leverages intelligent symptom analysis and curated medical resources to help you make informed health decisions faster. We blend accessibility, trusted information, and seamless next steps such as booking a doctor or finding verified pharmacies.</p>
+              </section>
+              <section id="how-it-works" class="mt-10 bg-white/90 backdrop-blur rounded-2xl border border-[#e7eef3] p-8">
+                <h2 class="text-2xl font-bold text-[#0e151b] mb-6 flex items-center gap-2"><i class="fas fa-route text-[#1991e6]"></i> How It Works</h2>
+                <ol class="space-y-4 list-decimal list-inside text-sm md:text-base text-[#0e151b] max-w-3xl">
+                  <li><span class="font-semibold">Describe Symptoms:</span> Enter or dictate your symptoms with optional voice input.</li>
+                  <li><span class="font-semibold">AI Assessment:</span> Our engine analyzes patterns and risk factors.</li>
+                  <li><span class="font-semibold">Review Guidance:</span> View probable causes, precautions, and home care tips.</li>
+                  <li><span class="font-semibold">Take Action:</span> Book a relevant specialist or open trusted pharmacies.</li>
+                  <li><span class="font-semibold">Follow Up:</span> Monitor changes and consult professionals as needed.</li>
+                </ol>
+              </section>
+              <section class="mt-10 p-5 rounded-xl border border-amber-300/60 bg-gradient-to-br from-amber-50 to-yellow-50" aria-labelledby="disclaimer-heading">
+                <p id="disclaimer-heading" class="text-amber-800 text-xs md:text-sm m-0 leading-relaxed"><i class="fas fa-exclamation-triangle"></i> <strong>Disclaimer:</strong> MediConnect provides informational support and does not replace professional medical advice, diagnosis, or treatment. Always consult a qualified healthcare provider for serious or persistent conditions.</p>
+              </section>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- SOS / Ambulance Modal -->
+    <div id="sosModal" class="fixed inset-0 z-[60] hidden items-center justify-center p-4 bg-black/50 backdrop-blur-sm">
+      <div class="bg-white rounded-2xl w-full max-w-md shadow-2xl border border-red-100 relative overflow-hidden">
+        <div class="absolute -top-20 -right-24 w-72 h-72 bg-red-500/10 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="p-6 space-y-5 relative">
+          <div class="flex items-start gap-4">
+            <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-red-600 text-white shadow-md">
+              <i class="fas fa-truck-medical text-xl"></i>
+            </div>
+            <div class="flex-1">
+              <h3 class="text-xl font-extrabold tracking-tight text-[#0e151b] mb-1">Emergency Request</h3>
+              <p class="text-sm text-[#4e7997] leading-relaxed">Use this only for real medical emergencies. Your approximate location (if permitted) will be included for faster dispatch.</p>
+            </div>
+          </div>
+          <form id="sosForm" class="space-y-4">
+            <div>
+              <label for="sosType" class="block text-xs font-semibold uppercase tracking-wide text-[#0e151b] mb-1">Emergency Type</label>
+              <select id="sosType" class="w-full rounded-lg border border-slate-300 focus:ring-2 focus:ring-red-500 focus:border-red-500 text-sm px-3 py-2">
+                <option value="cardiac">Cardiac / Chest Pain</option>
+                <option value="accident">Accident / Trauma</option>
+                <option value="breathing">Breathing Difficulty</option>
+                <option value="stroke">Stroke Symptoms</option>
+                <option value="other">Other Critical</option>
+              </select>
+            </div>
+            <div>
+              <label for="sosNotes" class="block text-xs font-semibold uppercase tracking-wide text-[#0e151b] mb-1">Brief Notes (optional)</label>
+              <textarea id="sosNotes" rows="3" class="w-full rounded-lg border border-slate-300 focus:ring-2 focus:ring-red-500 focus:border-red-500 text-sm px-3 py-2 resize-none" placeholder="e.g., severe chest pain for 10 mins, history of hypertension"></textarea>
+            </div>
+            <div class="flex items-center gap-2 text-xs text-[#4e7997]">
+              <i class="fas fa-location-crosshairs text-red-500"></i>
+              <span id="sosLocationStatus">Location not acquired yet.</span>
+            </div>
+            <div class="flex flex-col gap-2">
+              <button type="button" id="confirmSosBtn" class="w-full flex items-center justify-center gap-2 bg-red-600 hover:bg-red-700 text-white font-bold rounded-lg h-11 shadow-lg shadow-red-500/30 transition disabled:opacity-50 disabled:cursor-not-allowed">
+                <i class="fas fa-siren-on"></i>
+                <span>Confirm Emergency Dispatch</span>
+              </button>
+              <button type="button" id="cancelSosBtn" class="w-full flex items-center justify-center gap-2 bg-slate-200 hover:bg-slate-300 text-[#0e151b] font-semibold rounded-lg h-11 transition">
+                <i class="fas fa-xmark"></i>
+                Cancel
+              </button>
+            </div>
+            <p class="text-[11px] text-amber-600 leading-snug"><strong>Warning:</strong> False emergency requests may be reported and could delay responses for real cases.</p>
+          </form>
+          <div id="sosFeedback" class="hidden text-sm font-medium p-3 rounded-lg border"></div>
+        </div>
+      </div>
+    </div>
+    <script src="config.js"></script>
+    <script src="api-service.js"></script>
+    <script src="script.js"></script>
+    <script>
+      // Minimal inline bootstrap if script.js hasn't loaded yet
+    </script>
+  </body>
+</html>
